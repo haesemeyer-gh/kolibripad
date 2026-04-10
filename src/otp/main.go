@@ -9,8 +9,6 @@ package otp
 
 // tmp
 var examplekey = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-var examplemsg = "Hey I am an Idiot lol lmao"
-var examplecph = "_9föää7sf9dbRoN?Hü´C6;1lwV"
 
 // array of all types on my typewriter
 // for encryption: `len(keys)` is N
@@ -41,12 +39,6 @@ func characterconversion(str string) []rune {
 	}
 
 	return message
-}
-
-// read input from stdin (pipe, file or interactive user input)
-func input() []rune {
-	// TODO accept user input
-	return characterconversion(examplemsg)
 }
 
 // returns index of character
