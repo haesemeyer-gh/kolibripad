@@ -8,10 +8,9 @@
 package otp
 
 // encrypt a plain text message
-func Encrypt() string {
-	// get message TODO get key
-	message := input()
-	pad := characterconversion(examplekey)
+func Encrypt(msg, key string) string {
+	message := CharacterConversion(msg)
+	pad := CharacterConversion(key)
 
 	var ciphered = make([]rune, len(message))
 

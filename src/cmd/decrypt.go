@@ -12,7 +12,11 @@ import (
 	"haesemeyer/kolibripad/src/otp"
 )
 
+var flagDecryptPad string
 func init() {
+	decryptCmd.Flags().StringVarP(&flagDecryptPad, "pad", "p", "", "one time pad (key)")
+	if err := decryptCmd.MarkFlagRequired("pad"); err != nil { panic(err) }
+
 	rootCmd.AddCommand(decryptCmd)
 }
 
@@ -24,14 +28,14 @@ var decryptCmd = &cobra.Command{
 	Long: "This command will decrypt ciphered input from STDIN with a given One Time Pad.",
 
 	Example: ansi_gray + "# start interactive decryption:\n" +
-		ansi_green + "kolibripad decrypt\n" +
+		ansi_green + "kolibripad decrypt --pad 5eCRe7\n" +
 		ansi_gray + "# decrypt *first line* of file\n" +
-		ansi_green + "kolibripad decrypt < myfile.txt\n" +
+		ansi_green + "kolibripad decrypt --pad 5eCRe7 < myfile.txt\n" +
 		ansi_gray + "# decrypt output from different command:\n" +
-		ansi_green + "echo \"?Th1sIs3NcrYP73D!\" | kolibripad decrypt" + ansi_reset,
+		ansi_green + "echo \"?Th1sIs3NcrYP73D!\" | kolibripad decrypt --pad 5eCRe7" + ansi_reset,
 
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println(otp.Decrypt())
+		fmt.Println(otp.Decrypt(otp.Input(), flagDecryptPad))
 	},
 }
 

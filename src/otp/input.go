@@ -14,7 +14,7 @@ import (
 )
 
 // read input from stdin (pipe, file or interactive user input)
-func input() []rune {
+func Input() string {
 	// if running in interactive mode, prompt the user
 	fi, _ := os.Stdin.Stat()
 	if fi.Mode()&os.ModeCharDevice != 0 {
@@ -28,7 +28,6 @@ func input() []rune {
 	// remove trailing whitespace
 	input = strings.TrimSpace(input)
 
-	// convert characters and return
-	return characterconversion(input)
+	return input
 }
 
