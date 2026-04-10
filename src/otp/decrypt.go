@@ -14,9 +14,9 @@ func Decrypt(msg, key string) string {
 
 	var message = make([]rune, len(ciphered))
 
-	// TODO key too short
-	if len(pad) < len(ciphered) {
-		return string(ciphered)
+	// handle key too short
+	for len(pad) < len(ciphered) {
+		pad = []rune( string(pad) + string(pad) )
 	}
 
 	// decrypt message

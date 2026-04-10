@@ -8,15 +8,20 @@
 package otp
 
 // encrypt a plain text message
-func Encrypt(msg, key string) string {
+func Encrypt(msg, key string, allowShort bool) string {
 	message := CharacterConversion(msg)
 	pad := CharacterConversion(key)
 
 	var ciphered = make([]rune, len(message))
 
-	// TODO key too short
-	if len(pad) < len(message) {
-		return string(message)
+	// handle key too short
+	for len(pad) < len(message) {
+		if !allowShort {
+			return "Pad too short to encrypt message. Provide a longer key or use the --short flag."
+		}
+
+		// very simple and not elegant: just append the pad to itself until it's long enough.
+		pad = []rune( string(pad) + string(pad) )
 	}
 
 	// encrypt message

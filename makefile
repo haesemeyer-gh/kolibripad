@@ -1,7 +1,7 @@
 test: all run
 
 run: ./build/kolibripad
-	./build/kolibripad enc
+	echo "abcdefg" | ./build/kolibripad enc -p "ABCDEFG"
 
 all: go_build
 

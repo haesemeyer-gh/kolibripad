@@ -13,9 +13,11 @@ import (
 )
 
 var flagEncryptPad string
+var flagEncryptShort *bool
 func init() {
 	encryptCmd.Flags().StringVarP(&flagEncryptPad, "pad", "p", "", "one time pad (key)")
 	if err := encryptCmd.MarkFlagRequired("pad"); err != nil { panic(err) }
+	flagEncryptShort = encryptCmd.Flags().BoolP("short", "s", false, "allow keys that are too short")
 
 	rootCmd.AddCommand(encryptCmd)
 }
@@ -35,7 +37,7 @@ var encryptCmd = &cobra.Command{
 		ansi_green + "echo \"Goodbye cruel World... :(\" | kolibripad encrypt --pad 5eCRe7" + ansi_reset,
 
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println(otp.Encrypt(otp.Input(), flagEncryptPad))
+		fmt.Println(otp.Encrypt(otp.Input(), flagEncryptPad, *flagEncryptShort))
 	},
 }
 
