@@ -19,7 +19,9 @@ var keys = [88]rune{
 	'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Ö', 'Ä',
 	'Y', 'X', 'C', 'V', 'B', 'N', 'M', '?', '!', '\'',
 }
-var otherkey = 55 // '`' as replacement for any non-exitent keys
+var otherKey = 55 // '`' as replacement for any non-exitent keys
+
+var FirstKey = keys[0]
 
 // replace characters and convert to []rune
 func CharacterConversion(str string) []rune {
@@ -46,6 +48,6 @@ func indexof(char rune, arr [len(keys)]rune) int {
 			return i
 		}
 	}
-	return otherkey
+	return otherKey
 }
 
