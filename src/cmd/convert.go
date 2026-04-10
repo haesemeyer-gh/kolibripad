@@ -28,7 +28,7 @@ var convertCmd = &cobra.Command{
 		ansi_green + "echo \"I wonder what thi$ would look like.\" | kolibripad convert\n" + ansi_reset,
 
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println(otp.Decrypt(otp.Input(), string(otp.FirstKey)))
+		fmt.Println(otp.Decrypt(otp.Input(), string(otp.FirstKey), false))
 	},
 }
 

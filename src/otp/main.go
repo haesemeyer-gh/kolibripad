@@ -23,23 +23,6 @@ var otherKey = 55 // '`' as replacement for any non-exitent keys
 
 var FirstKey = keys[0]
 
-// replace characters and convert to []rune
-func CharacterConversion(str string) []rune {
-	var message = []rune(str)
-
-	// replace some pre-defined characters
-	for i := 0; i < len(message); i++ {
-		switch message[i] {
-		case ' ':
-			message[i] = '_'
-		case '0':
-			message[i] = 'O'
-		}
-	}
-
-	return message
-}
-
 // returns index of character
 // stupid argument shit why is [88]rune not the same as []rune i hate it
 func indexof(char rune, arr [len(keys)]rune) int {

@@ -8,7 +8,7 @@
 package otp
 
 // decrypt a ciphered message
-func Decrypt(msg, key string) string {
+func Decrypt(msg, key string, prettyPrint bool) string {
 	ciphered := CharacterConversion(msg)
 	pad := CharacterConversion(key)
 
@@ -26,7 +26,22 @@ func Decrypt(msg, key string) string {
 			index += len(keys)
 			index = index % len(keys)
 		}
-		message[i] = keys[index]
+
+		if !prettyPrint {
+			message[i] = keys[index]
+
+		// pretty print
+		} else {
+			switch keys[index] {
+			case '_':
+				message[i] = ' '
+			case '´':
+				message[i] = '\n'
+			default:
+				message[i] = keys[index]
+			}
+		}
+
 	}
 
 	return string(message)

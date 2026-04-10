@@ -17,7 +17,7 @@ var flagDecryptDisplay *bool
 func init() {
 	decryptCmd.Flags().StringVarP(&flagDecryptPad, "pad", "p", "", "one time pad (key)")
 	if err := decryptCmd.MarkFlagRequired("pad"); err != nil { panic(err) }
-	flagDecryptDisplay = decryptCmd.Flags().BoolP("display", "d", false, "display message with proper whitespaces instead of placeholders")
+	flagDecryptDisplay = decryptCmd.Flags().BoolP("display", "d", false, "display message with proper whitespaces instead of placeholders (pretty print)")
 
 	rootCmd.AddCommand(decryptCmd)
 }
@@ -37,24 +37,10 @@ var decryptCmd = &cobra.Command{
 		ansi_green + "echo \"?Th1sIs3NcrYP73D!\" | kolibripad decrypt --pad 5eCRe7" + ansi_reset,
 
 	Run: func(cmd *cobra.Command, args []string) {
-		message := otp.Decrypt(otp.Input(), flagDecryptPad)
-
-		if !*flagDecryptDisplay {
-			fmt.Println(message)
-		} else {
-			fmt.Print(ansi_cyan)
-			for _, char := range message {
-				switch char {
-				case '_':
-					fmt.Print(" ")
-				case '´':
-					fmt.Println("")
-				default:
-					fmt.Printf("%c", char)
-				}
-			}
-			fmt.Print(ansi_reset)
-		}
+		message := otp.Decrypt(otp.Input(), flagDecryptPad, *flagDecryptDisplay)
+		if *flagDecryptDisplay { fmt.Print(ansi_cyan) }
+		fmt.Println(message)
+		if *flagDecryptDisplay { fmt.Print(ansi_reset) }
 	},
 }
 
