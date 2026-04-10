@@ -10,7 +10,7 @@ package otp
 // tmp
 var examplekey = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-// array of all types on my typewriter
+// array of all keys on my typewriter
 // for encryption: `len(keys)` is N
 var keys = [88]rune{
 	'1', '2', '3', '4', '5', '6', '7', '8', '9', '+', 'ß', '´',
@@ -24,7 +24,7 @@ var keys = [88]rune{
 }
 var otherkey = 55 // '`' as replacement for any non-exitent keys
 
-// replace some pre-defined characters and convert to []rune
+// replace characters and convert to []rune
 func characterconversion(str string) []rune {
 	var message = []rune(str)
 

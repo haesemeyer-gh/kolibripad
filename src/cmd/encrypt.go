@@ -19,8 +19,17 @@ func init() {
 var encryptCmd = &cobra.Command{
 	Use:   "encrypt",
 	Aliases: []string{"enc", "e"},
-	Short: "Encrypts Plain Text with One Time Pad",
-	Long: "This command will encrypt plain-text Input from STDIN with a given One Time Pad.",
+
+	Short: "Encrypts plain text with One Time Pad",
+	Long: "This command will encrypt plain-text input from STDIN with a given One Time Pad.",
+
+	Example: ansi_gray + "# start interactive encryption:\n" +
+		ansi_green + "kolibripad encrypt\n" +
+		ansi_gray + "# encrypt *first line* of file\n" +
+		ansi_green + "kolibripad encrypt < myfile.txt\n" +
+		ansi_gray + "# encrypt output from differeent command:\n" +
+		ansi_green + "echo \"Goodbye cruel World... :(\" | kolibripad encrypt" + ansi_reset,
+
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println(otp.Encrypt())
 	},

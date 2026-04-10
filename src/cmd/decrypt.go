@@ -19,8 +19,17 @@ func init() {
 var decryptCmd = &cobra.Command{
 	Use:   "decrypt",
 	Aliases: []string{"dec", "d"},
-	Short: "Decrypts ciphered Text with One Time Pad",
-	Long: "This command will decrypt ciphered Input from STDIN with a given One Time Pad.",
+
+	Short: "Decrypts ciphered text with One Time Pad",
+	Long: "This command will decrypt ciphered input from STDIN with a given One Time Pad.",
+
+	Example: ansi_gray + "# start interactive decryption:\n" +
+		ansi_green + "kolibripad decrypt\n" +
+		ansi_gray + "# decrypt *first line* of file\n" +
+		ansi_green + "kolibripad decrypt < myfile.txt\n" +
+		ansi_gray + "# decrypt output from different command:\n" +
+		ansi_green + "echo \"?Th1sIs3NcrYP73D!\" | kolibripad decrypt" + ansi_reset,
+
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println(otp.Decrypt())
 	},

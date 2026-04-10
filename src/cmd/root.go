@@ -24,9 +24,11 @@ var ansi_white = "\033[97m"
 var rootCmd = &cobra.Command{
 	Use:   "kolibripad",
 	Short: "One Time Pad Encryption Tool",
+
 	Long: ansi_green + "KolibriPad" + ansi_reset + " is a One Time Pad Encryption Tool.\n" +
 		"It is free software licensed under " + ansi_cyan+ "AGPL-3.0-or-later" + ansi_reset + ".\n" +
 		"development @ " + ansi_blue + "https://codeberg.org/haesemeyer/kolibripad" + ansi_reset,
+
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println(ansi_green + "KolibriPad" + ansi_reset + " is a One Time Pad Encryption Tool.")
 		fmt.Println("It is free software licensed under " + ansi_cyan + "AGPL-3.0-or-later" + ansi_reset + ".")

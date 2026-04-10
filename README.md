@@ -42,7 +42,7 @@ Y X C V B N M ? ! '
 
 Since this is supposed to work with a typewriter and entirely visible text,
 this tool expects you to replace some characters when typing out a message and will also automatically replace some of them.
-Here is a List:
+Here is a list:
 
 - **`Carriage Return / New Line` → [`´`]**
 *A New Line has weird behavior, so a standalone `´` should be used instead.*
@@ -53,8 +53,8 @@ Here is a List:
 - **[`0`] → [`O`]**
 *You might have noticed that there is no 0 key on the typewriter. Any `0` as input will be converted to an `O`.*
 
-- **`OTHER` → `\``**
-*Since there are only 88 available characters, any other ones will have to be replaced with a standalone `\``.*
+- **`OTHER` → `**
+*Since there are only 88 available characters, any other ones will have to be replaced with a standalone `.*
 
 The Information for 0→O and *other* characters will be lost,
 but when typing a decrypted message back out, you can replace the visual indicators `´` and `_` with the proper keys again.

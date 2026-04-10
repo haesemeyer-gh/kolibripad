@@ -15,7 +15,7 @@ import (
 
 // read input from stdin (pipe, file or interactive user input)
 func input() []rune {
-	// if runningg in interactive mode, prompt the user
+	// if running in interactive mode, prompt the user
 	fi, _ := os.Stdin.Stat()
 	if fi.Mode()&os.ModeCharDevice != 0 {
 		fmt.Print("Input Message: ")
