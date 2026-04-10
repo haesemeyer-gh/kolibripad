@@ -17,7 +17,8 @@ func init() {
 }
 
 var decryptCmd = &cobra.Command{
-	Use:   "dec",
+	Use:   "decrypt",
+	Aliases: []string{"dec", "d"},
 	Short: "Decrypts ciphered Text with One Time Pad",
 	Long: "This command will decrypt ciphered Input from STDIN with a given One Time Pad.",
 	Run: func(cmd *cobra.Command, args []string) {

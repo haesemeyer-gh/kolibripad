@@ -17,7 +17,8 @@ func init() {
 }
 
 var encryptCmd = &cobra.Command{
-	Use:   "enc",
+	Use:   "encrypt",
+	Aliases: []string{"enc", "e"},
 	Short: "Encrypts Plain Text with One Time Pad",
 	Long: "This command will encrypt plain-text Input from STDIN with a given One Time Pad.",
 	Run: func(cmd *cobra.Command, args []string) {
