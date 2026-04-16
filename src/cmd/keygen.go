@@ -21,7 +21,7 @@ func init() {
 
 var keygenCmd = &cobra.Command{
 	Use:   "keygen",
-	Aliases: []string{"gen", "generate", "gen", "get", "k"},
+	Aliases: []string{"generate", "gen", "k"},
 
 	Short: "Generates a pseudo-random One Time Pad.",
 	Long: "This command will generate a pseudo-random One Time Pad.",
